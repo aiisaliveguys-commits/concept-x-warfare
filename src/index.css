@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource/saira-condensed/latin-500.css";
+@import "@fontsource/saira-condensed/latin-600.css";
+@import "@fontsource/saira-condensed/latin-700.css";
+@import "@fontsource/saira/latin-400.css";
+@import "@fontsource/saira/latin-500.css";
+
+@theme {
+  --font-display: "Saira Condensed", sans-serif;
+  --font-body: "Saira", sans-serif;
+  --color-bone: #f1e9d8;
+  --color-ink: #10161a;
+  --color-tide: #7fd6c8;
+  --color-ember: #ff7a55;
+  --color-lamp: #ffc36b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #10161a;
+  color: #f1e9d8;
+  font-family: var(--font-body);
+  overscroll-behavior: none;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid #ffc36b;
+  outline-offset: 3px;
+}
+.hud {
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.65);
+  user-select: none;
+  -webkit-user-select: none;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes popup {
+  0% { opacity: 0; transform: scale(1.25); }
+  12%, 75% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes banner {
+  0% { opacity: 0; clip-path: inset(0 50% 0 50%); }
+  12%, 85% { opacity: 1; clip-path: inset(0 0 0 0); }
+  100% { opacity: 0; }
+}
+.a-rise { animation: rise 0.25s ease-out; }
+.a-popup { animation: popup 1.9s ease-out both; }
+.a-banner { animation: banner 4.2s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .a-rise, .a-popup, .a-banner { animation-timing-function: steps(1); }
+}
